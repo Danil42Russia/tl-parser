@@ -140,7 +140,7 @@ int main (int argc, char **argv) {
 
   struct parse *P = tl_init_parse_file (argv[optind]);
   if (!P) {
-    return 0;
+    return 1;
   }
   struct tree *T;
   if (!(T = tl_parse_lex (P))) {

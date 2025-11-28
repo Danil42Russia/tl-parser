@@ -392,7 +392,6 @@ struct parse *tl_init_parse_file (const char *fname) {
   FILE *f = fopen(fname, "rb");
   if (!f) {
     fprintf(stderr, "Error opening file %s\n", fname);
-    assert(0);
     return 0;
   }
 
@@ -402,7 +401,6 @@ struct parse *tl_init_parse_file (const char *fname) {
   if (!save.text) {
     fprintf(stderr, "malloc failed\n");
     fclose(f);
-    assert(0);
     return 0;
   }
 
@@ -415,7 +413,6 @@ struct parse *tl_init_parse_file (const char *fname) {
         fprintf(stderr, "realloc failed\n");
         free(save.text);
         fclose(f);
-        assert(0);
         return 0;
       }
       save.text = newbuf;
@@ -428,7 +425,6 @@ struct parse *tl_init_parse_file (const char *fname) {
         fprintf(stderr, "read error\n");
         free(save.text);
         fclose(f);
-        assert(0);
         return 0;
       }
       break; // EOF
